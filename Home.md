@@ -82,7 +82,7 @@ Summary:
 For most repositories here resulting artifact will be a container image, those are built every commit and pushed to [registry](https://hub.docker.com/u/nephio)
 For the release process, once a point in repository's history is chosen to be a release, from that commit release trough GitHub process is made. Version naming is `vX.Y.Z` (actually anything ^v will do for example v0.1) creation of tag (which happens automatically during that process) triggers the build of container image that gets tagged with that release name (`vX.Y.Z`) and pushed to [registry](https://hub.docker.com/u/nephio)
 ### The steps
-- Go to releases page for the repository, in this example we'll use[test repo](https://github.com/nephio-project/nephio-test-prow-project)
+- Go to releases page for the repository, in this example we'll use [test repo](https://github.com/nephio-project/nephio-test-prow-project) (that's a playground repo, feel free to test it out there yourself!)
 
 ![Releases main page](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/1_release_top.png)
 
