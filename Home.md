@@ -79,8 +79,36 @@ Summary:
 
 ## Releases
 
-For most repositories here resulting artifacts will be container image, those are built every commit and pushed to [registry](https://hub.docker.com/u/nephio)
-For the release process, once a point in repository's history is chosen to be a release, from that commit release trough GitHub process is made. Version naming is `vX.Y.Z` creation of tag (which happens automatically during that process) triggers the build of container image that gets tagged with that release name (`vX.Y.Z`) and pushed to [registry](https://hub.docker.com/u/nephio)
+For most repositories here resulting artifact will be a container image, those are built every commit and pushed to [registry](https://hub.docker.com/u/nephio)
+For the release process, once a point in repository's history is chosen to be a release, from that commit release trough GitHub process is made. Version naming is `vX.Y.Z` (actually anything ^v will do for example v0.1) creation of tag (which happens automatically during that process) triggers the build of container image that gets tagged with that release name (`vX.Y.Z`) and pushed to [registry](https://hub.docker.com/u/nephio)
+### The steps
+- Go to releases page for the repository, in this example we'll use[test repo](https://github.com/nephio-project/nephio-test-prow-project)
+
+![Releases main page](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/1_release_top.png)
+
+- Use 'Draft new release' to create it and create new tag:
+
+![Creating tag](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/2_create_tag.png)
+
+- Use 'Target' to point to commit that you want to create tag from:
+
+![Picking target](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/3_pick_target.png)
+
+- Create Release Notes:
+
+![Creating release notes](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/4_notes.png)
+
+- After publishing the release Prow will pick up the change and it will spawn the job to build your image, head on to [Prow UI](https://prow.nephio.io) to check it out. Note that in 'Revision' field it will have your tag name
+
+![Prow job building the image](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/5_prow_job.png) 
+
+- In Spyglass log viewer on Prow UI you can check the log output from build process:
+
+![Build process log details](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/6_log_details.png)
+
+- After Prow job is finished, your image will be uploaded to Docker Hub repository:
+
+![Repository details](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/7_image_pushed.png)
 
 ## Learning More About Prow
 
