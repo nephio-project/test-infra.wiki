@@ -95,8 +95,9 @@ For the release process, once a point in repository's history is chosen to be a 
 ![Picking target](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/3_pick_target.png)
 
 - Create Release Notes:
+Note that you now also have to pick previous tag to generate 'diff' for release notes, otherwise it can pick incorrect one when left to default 'automatic' setting
 
-![Creating release notes](https://github.com/nephio-project/test-infra/blob/afdce08120efd44e86d09c39ccbb0f6c13248a81/assets/4_notes.png)
+![Creating release notes](https://github.com/nephio-project/test-infra/blob/e787848026784d714df26b89569012627ece6cd7/assets/4_notes.png)
 
 - After publishing the release Prow will pick up the change and it will spawn the job to build your image, head on to [Prow UI](https://prow.nephio.io) to check it out. Note that in 'Revision' field it will have your tag name
 
